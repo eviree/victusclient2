@@ -1,0 +1,9 @@
+{
+  "targets": ["swap", "previous"],
+  "passes": [
+    { "name": "victus_motionblur", "intarget": "minecraft:main", "outtarget": "swap",
+      "auxtargets": [ { "name": "PrevSampler", "id": "previous" } ] },
+    { "name": "victus_copy", "intarget": "swap", "outtarget": "minecraft:main" },
+    { "name": "victus_copy", "intarget": "swap", "outtarget": "previous" }
+  ]
+}

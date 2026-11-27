@@ -1,0 +1,42 @@
+plugins {
+    id 'fabric-loom' version "${loom_version}"
+}
+
+// Build one target:  gradle -Ptarget=1.21.4 build   (default 1.21.1)
+def target = (findProperty('target') ?: '1.21.1').toString()
+def tf = file("versions/${target}.properties")
+if (!tf.exists()) {
+    throw new GradleException("Unknown target '${target}'. Available: " +
+            file('versions').list().collect { it - '.properties' }.join(', '))
+}
+def tp = new Properties()
+tf.withInputStream { tp.load(it) }
+
+version = mod_version
+group = maven_group
+base { archivesName = "victusclient-${target}" }
+
+// version-specific code (input API, HUD API, keybind category)
+sourceSets.main.java.srcDir "src/compat/${tp.getProperty('variant')}/java"
+sourceSets.main.java.srcDir "src/compat/tex_${tp.getProperty('tex')}/java"
+sourceSets.main.resources.srcDir "src/compat/tex_${tp.getProperty('tex')}/resources"
+
+dependencies {
+    minecraft "com.mojang:minecraft:${tp.getProperty('minecraft_version')}"
+    mappings "net.fabricmc:yarn:${tp.getProperty('yarn_mappings')}:v2"
+    modImplementation "net.fabricmc:fabric-loader:${loader_version}"
+    modImplementation "net.fabricmc.fabric-api:fabric-api:${tp.getProperty('fabric_version')}"
+}
+
+processResources {
+    def props = [version: project.version.toString(), mc_depends: tp.getProperty('mc_depends')]
+    inputs.properties props
+    filesMatching('fabric.mod.json') { expand props }
+}
+
+tasks.withType(JavaCompile).configureEach { it.options.release = 21 }
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_21
+    targetCompatibility = JavaVersion.VERSION_21
+}

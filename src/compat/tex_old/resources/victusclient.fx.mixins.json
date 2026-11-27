@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.victusclient.fx.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "HeldItemRendererMixin",
+    "ItemEntityRendererMixin",
+    "BackgroundRendererMixin",
+    "EntityRendererMixin",
+    "LivingEntityRendererMixin",
+    "CameraMixin",
+    "EntityLookMixin",
+    "KeyboardInputMixin",
+    "GameRendererFxMixin",
+    "WorldRendererMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 0
+  }
+}

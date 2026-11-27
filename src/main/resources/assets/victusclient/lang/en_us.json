@@ -1,0 +1,12 @@
+{
+  "key.victusclient.menu": "Open Victus Menu",
+  "key.victusclient.zoom": "Zoom",
+  "category.victusclient": "Victus Client",
+  "key.category.victusclient.main": "Victus Client",
+  "key.victusclient.stopwatch": "Stopwatch: Start / Pause",
+  "key.victusclient.stopwatch_reset": "Stopwatch: Reset",
+  "key.victusclient.perspective": "Perspective: Hold to Peek",
+  "key.victusclient.snaplook": "Snaplook: Hold to Look Behind",
+  "key.victusclient.waypoint": "Waypoints: Add Here",
+  "key.victusclient.freecam": "Freecam: Toggle"
+}

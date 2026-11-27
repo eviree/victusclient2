@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "victusclient",
+  "version": "${version}",
+  "name": "Victus Client",
+  "description": "Victus Client - more than just a client. Mod menu, HUD, PvP tools and more.",
+  "authors": ["Victus"],
+  "icon": "assets/victusclient/icon.png",
+  "environment": "client",
+  "entrypoints": { "client": ["com.victusclient.VictusClient"] },
+  "mixins": ["victusclient.mixins.json", "victusclient.fx.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.16.0",
+    "minecraft": "${mc_depends}",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
